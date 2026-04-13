@@ -1,20 +1,23 @@
-<footer class="footer border-top bg-white mt-auto py-4">
+<footer class="footer border-top mt-auto py-5">
     <div class="container">
-        <div class="row align-items-center">
-            <div class="col-md-4 mb-3 mb-md-0">
-                <a href="<?= APP_URL ?>" class="text-decoration-none fw-bold text-dark d-flex align-items-center gap-2">
+        <div class="row align-items-center text-center text-md-start">
+            <!-- Brand -->
+            <div class="col-12 col-md-4 mb-3 mb-md-0 d-flex justify-content-center justify-content-md-start">
+                <a href="<?= APP_URL ?>" class="text-decoration-none fw-bold d-flex align-items-center gap-2" style="color:var(--bs-body-color)">
                     <i class="bi bi-egg-fried text-chef"></i> ChefMate
                 </a>
             </div>
-            <div class="col-md-4 text-center mb-3 mb-md-0">
+            <!-- Copyright -->
+            <div class="col-12 col-md-4 mb-3 mb-md-0 text-center">
                 <small class="text-muted">
                     &copy; <?= date('Y') ?> ChefMate. Powered by
                     <a href="https://spoonacular.com/food-api" target="_blank" class="text-chef text-decoration-none">Spoonacular API</a>.
                 </small>
             </div>
-            <div class="col-md-4 text-md-end">
-                <a href="<?= APP_URL ?>/recipes.php" class="text-muted text-decoration-none me-3 small">Explore</a>
-                <a href="<?= APP_URL ?>/login.php"   class="text-muted text-decoration-none me-3 small">Login</a>
+            <!-- Links -->
+            <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-end gap-3">
+                <a href="<?= APP_URL ?>/recipes.php" class="text-muted text-decoration-none small">Explore</a>
+                <a href="<?= APP_URL ?>/login.php"   class="text-muted text-decoration-none small">Login</a>
                 <a href="<?= APP_URL ?>/register.php" class="text-muted text-decoration-none small">Register</a>
             </div>
         </div>

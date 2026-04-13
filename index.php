@@ -14,10 +14,9 @@ include __DIR__ . '/includes/navbar.php';
 <section class="hero-section">
     <div class="container text-center">
         <div class="hero-badge fade-in">
-            <i class="bi bi-egg-fried"></i>
-            Smart Recipe &amp; Meal Planning
+            <span class="badge bg-chef-light text-chef rounded-pill px-2 py-1 me-1">New</span> Smart Recipe &amp; Meal Planning
         </div>
-        <h1 class="hero-title mb-4 fade-in">
+        <h1 class="hero-title mb-4 fade-in" style="animation-delay: 0.1s;">
             Your recipes,<br>
             <span class="text-chef">all in one place</span>
         </h1>
@@ -25,16 +24,16 @@ include __DIR__ . '/includes/navbar.php';
             Stop juggling bookmarks across dozens of websites. ChefMate helps you discover,
             save, and plan meals — then generates your grocery list automatically.
         </p>
-        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center mb-5 fade-in">
-            <a href="<?= APP_URL ?>/register.php" class="btn btn-chef btn-lg px-5">
+        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center mb-5 fade-in" style="animation-delay: 0.3s;">
+            <a href="<?= APP_URL ?>/register.php" class="btn btn-chef btn-lg px-5 border-0 shadow-sm">
                 Get Started Free <i class="bi bi-arrow-right ms-2"></i>
             </a>
-            <a href="<?= APP_URL ?>/recipes.php" class="btn btn-outline-secondary btn-lg px-5">
+            <a href="<?= APP_URL ?>/recipes.php" class="btn btn-outline-secondary btn-lg px-5" style="background-color: var(--bs-card-bg);">
                 <i class="bi bi-search me-2"></i>Browse Recipes
             </a>
         </div>
         <!-- Stats -->
-        <div class="d-flex justify-content-center gap-5 fade-in">
+        <div class="d-flex justify-content-center gap-5 fade-in pb-2" style="animation-delay: 0.4s;">
             <div class="stat-item">
                 <div class="stat-value">380K+</div>
                 <div class="stat-label">Recipes</div>
@@ -84,11 +83,11 @@ include __DIR__ . '/includes/navbar.php';
 </section>
 
 <!-- CTA -->
-<section class="py-5 bg-chef-light border-top border-bottom">
-    <div class="container text-center py-3">
-        <h2 class="section-title mb-3">Ready to simplify your cooking?</h2>
-        <p class="text-muted mb-4">Join thousands of home cooks using ChefMate.</p>
-        <a href="<?= APP_URL ?>/register.php" class="btn btn-chef btn-lg px-5">
+<section class="py-5" style="background-color: #111827; border-top: 1px solid #1F2937; border-bottom: 1px solid #1F2937;">
+    <div class="container text-center py-4">
+        <h2 class="mb-3 text-white" style="font-size: 2.25rem; font-weight: 800; letter-spacing: -0.5px;">Ready to simplify your cooking?</h2>
+        <p class="mb-4" style="color: #9CA3AF; font-size: 1.1rem;">Join thousands of home cooks using ChefMate.</p>
+        <a href="<?= APP_URL ?>/register.php" class="btn btn-chef btn-lg px-5 shadow-sm">
             Create Free Account
         </a>
     </div>

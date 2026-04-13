@@ -122,6 +122,29 @@ if ($method === 'PUT') {
     ]]);
 }
 
+// ── PATCH – update item position ───────────────────────────────────────────────
+if ($method === 'PATCH') {
+    $body      = getJson();
+    $itemId    = (int)($body['item_id'] ?? 0);
+    $dayOfWeek = (int)($body['day_of_week'] ?? -1);
+    $mealType  = strtoupper(sanitize($body['meal_type'] ?? ''));
+
+    $validMealTypes = ['BREAKFAST', 'LUNCH', 'DINNER', 'SNACK'];
+    if (!$itemId || !in_array($mealType, $validMealTypes) || $dayOfWeek < 0 || $dayOfWeek > 6) {
+        jsonError('item_id, valid day_of_week, and valid meal_type are required', 422);
+    }
+
+    $stmt = $pdo->prepare(
+        'UPDATE meal_plan_items mpi
+         JOIN meal_plans mp ON mp.id = mpi.meal_plan_id
+         SET mpi.day_of_week = ?, mpi.meal_type = ?
+         WHERE mpi.id = ? AND mp.user_id = ?'
+    );
+    $stmt->execute([$dayOfWeek, $mealType, $itemId, $userId]);
+
+    jsonResponse(['success' => true, 'message' => 'Item updated']);
+}
+
 // ── DELETE – remove plan or item ──────────────────────────────────────────────
 if ($method === 'DELETE') {
     // item_id and plan_id come from query string for DELETE requests

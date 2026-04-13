@@ -8,9 +8,8 @@ session_start();
 $pageTitle  = 'Explore Recipes';
 $pageScript = 'recipes.js';
 include __DIR__ . '/includes/head.php';
+include __DIR__ . '/includes/navbar.php';
 ?>
-<meta name="app-url" content="<?= APP_URL ?>">
-<?php include __DIR__ . '/includes/navbar.php'; ?>
 
 <div class="container py-5">
     <!-- Page header -->
@@ -82,8 +81,8 @@ include __DIR__ . '/includes/head.php';
         <!-- Populated by recipes.js -->
     </div>
 
-    <!-- Pagination -->
-    <div class="mt-4" id="paginationWrap"></div>
+    <!-- Infinite Scroll Sentinel -->
+    <div id="scrollSentinel" class="py-4 text-center mt-3"></div>
 </div>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

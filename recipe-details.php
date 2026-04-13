@@ -8,11 +8,10 @@ session_start();
 $pageTitle  = 'Recipe Details';
 $pageScript = 'recipe-details.js';
 include __DIR__ . '/includes/head.php';
+include __DIR__ . '/includes/navbar.php';
 ?>
-<meta name="app-url" content="<?= APP_URL ?>">
-<?php include __DIR__ . '/includes/navbar.php'; ?>
 
-<div class="container py-5" style="max-width:900px">
+<div class="container py-5 page-medium">
     <a href="<?= APP_URL ?>/recipes.php" class="btn btn-ghost-sm mb-4">
         <i class="bi bi-arrow-left me-2"></i>Back to Recipes
     </a>
@@ -41,7 +40,7 @@ include __DIR__ . '/includes/head.php';
         <div id="recipeBadges" class="mb-3 d-flex flex-wrap gap-1"></div>
 
         <!-- Title -->
-        <h1 id="recipeTitle" class="fw-bold mb-2" style="font-size:2rem"></h1>
+        <h1 id="recipeTitle" class="fw-bold mb-2 recipe-detail-title"></h1>
 
         <!-- Summary -->
         <p id="recipeSummary" class="text-muted mb-3"></p>

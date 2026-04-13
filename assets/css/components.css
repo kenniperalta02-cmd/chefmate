@@ -1,278 +1,209 @@
 /* ============================================================
-   ChefMate – Component Overrides & Extras
+   ChefMate – Component Overrides & Extras (Premium)
    ============================================================ */
 
 /* ── Bootstrap Overrides ────────────────────────────────────── */
-.btn { border-radius: .5rem; font-weight: 500; }
-.btn-sm { font-size: .82rem; }
+
+/* Inputs & Forms */
 .form-control, .form-select {
-    border-radius: .5rem;
-    border-color: #ddd;
-    font-size: .9rem;
-    transition: border-color .2s, box-shadow .2s;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    font-size: 0.95rem;
+    padding: 0.75rem 1rem;
+    transition: var(--transition);
+    background-color: var(--bs-body-bg);
 }
 .form-control:focus, .form-select:focus {
     border-color: var(--chef-orange);
-    box-shadow: 0 0 0 .2rem rgba(255,107,53,.2);
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15);
+    background-color: #fff;
 }
-.input-group-text { border-radius: .5rem 0 0 .5rem; background: #f8f8f8; }
+.form-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--bs-body-color);
+    margin-bottom: 0.4rem;
+}
+.input-group-text { 
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm); 
+    background: var(--border-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
 
-.badge { font-weight: 500; border-radius: .4rem; }
-.badge-chef { background: var(--chef-orange-light); color: var(--chef-orange); }
+/* Floating Labels Polish */
+.form-floating > .form-control {
+    padding-top: 1.625rem;
+    padding-bottom: 0.625rem;
+}
+.form-floating > label {
+    padding: 1rem;
+    color: var(--text-muted);
+}
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: var(--chef-orange);
+    transform: scale(0.85) translateY(-0.75rem) translateX(0.15rem);
+}
 
+/* Badges */
+.badge { font-weight: 600; border-radius: 2rem; padding: 0.4em 0.8em; letter-spacing: 0.5px; }
+.badge-chef    { background: var(--chef-orange-light); color: var(--chef-orange); }
+/* Theme-aware outline badge — replaces Bootstrap's bg-light/text-dark */
+.badge-outline {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--bs-body-color);
+}
+
+/* Dropdowns */
 .dropdown-menu {
-    border-radius: .75rem;
-    border: 1px solid rgba(0,0,0,.08);
-    box-shadow: 0 8px 24px rgba(0,0,0,.1);
-    padding: .4rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-hover);
+    padding: 0.5rem;
+    animation: dropdownFade 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes dropdownFade {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .dropdown-item {
-    border-radius: .4rem;
-    font-size: .875rem;
-    padding: .45rem .75rem;
+    border-radius: calc(var(--radius-md) - 0.25rem);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    transition: all 0.15s;
+    color: var(--bs-body-color);
 }
 .dropdown-item:hover { background: var(--chef-orange-light); color: var(--chef-orange); }
 
-/* ── Toast ──────────────────────────────────────────────────── */
+/* ── Toasts & Alerts ────────────────────────────────────────── */
 .toast {
-    border-radius: .75rem;
-    border: none;
-    box-shadow: 0 8px 24px rgba(0,0,0,.12);
-    min-width: 280px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-hover);
+    min-width: 300px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
 }
-.toast-success { border-left: 4px solid #22c55e; }
+.toast-success { border-left: 4px solid var(--chef-green); }
 .toast-error   { border-left: 4px solid #ef4444; }
 .toast-info    { border-left: 4px solid var(--chef-orange); }
 
+.alert { border-radius: var(--radius-md); border: none; font-weight: 500; }
+.alert-danger { background: #FEF2F2; color: #991B1B; }
+
+/* ── Modals ─────────────────────────────────────────────────── */
+.modal-content {
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: var(--shadow-depth);
+}
+.modal-header { border-bottom: 1px solid var(--border-color); padding: 1.5rem; }
+.modal-body { padding: 1.5rem; }
+.modal-footer { border-top: 1px solid var(--border-color); padding: 1.5rem; }
+.modal-title { font-weight: 800; }
+
 /* ── Pagination ─────────────────────────────────────────────── */
+.pagination { gap: 0.25rem; }
 .page-link {
-    border-radius: .4rem !important;
-    margin: 0 .15rem;
-    color: var(--chef-orange);
-    border-color: #ddd;
+    border-radius: var(--radius-sm) !important;
+    color: var(--bs-body-color);
+    border: 1px solid transparent;
+    font-weight: 600;
+    min-width: 2.5rem;
+    text-align: center;
 }
 .page-item.active .page-link {
     background-color: var(--chef-orange);
     border-color: var(--chef-orange);
+    color: #fff;
+    box-shadow: 0 2px 4px rgba(249, 115, 22, 0.2);
 }
-.page-link:hover { color: var(--chef-orange); background: var(--chef-orange-light); }
+.page-link:hover:not(.active) { color: var(--chef-orange); background: var(--chef-orange-light); }
+
+/* ── Floating Action Buttons (FAB) ──────────────────────────── */
+.fab-container {
+    position: fixed;
+    bottom: var(--space-4);
+    right: var(--space-4);
+    z-index: 1050;
+}
+.fab {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--chef-orange);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s;
+}
+.fab:hover, .fab:focus {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 16px rgba(249, 115, 22, 0.5);
+    color: #fff;
+}
+.fab:active {
+    transform: translateY(0) scale(0.95);
+}
+@media (min-width: 769px) {
+    .fab-container { display: none; /* Only show FAB on mobile by default */ }
+}
 
 /* ── Empty State ────────────────────────────────────────────── */
 .empty-state {
     text-align: center;
-    padding: 4rem 2rem;
-    color: #aaa;
+    padding: 5rem 2rem;
 }
-.empty-state i { font-size: 3rem; margin-bottom: 1rem; display: block; }
-.empty-state h5 { color: #888; font-weight: 600; }
-
-/* ── Section Headings ───────────────────────────────────────── */
-.section-title {
-    font-size: 1.75rem;
-    font-weight: 800;
-    letter-spacing: -.3px;
+.empty-state i {
+    font-size: 3rem;
+    color: var(--chef-orange);
+    background: var(--chef-orange-light);
+    width: 90px;
+    height: 90px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-bottom: var(--space-4);
+    box-shadow: var(--shadow-soft);
 }
-.section-subtitle { color: #888; font-size: .95rem; }
+.empty-state h5 { color: var(--bs-body-color); font-weight: 700; font-size: 1.25rem; margin-bottom: 0.5rem; }
+.empty-state p { color: var(--text-muted); font-size: 0.95rem; max-width: 400px; margin: 0 auto; }
 
 /* ── Scrollbar ──────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #aaa; }
+::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #9CA3AF; }
 
 /* ============================================================
    Dark Mode Overrides
    ============================================================ */
-[data-bs-theme="dark"] .form-control,
-[data-bs-theme="dark"] .form-select {
-    background-color: #2a2a2a;
-    border-color: #3a3a3a;
-    color: #e8e8e8;
-}
-[data-bs-theme="dark"] .form-control:focus,
-[data-bs-theme="dark"] .form-select:focus {
-    background-color: #2a2a2a;
-    border-color: var(--chef-orange);
-    color: #e8e8e8;
-}
-[data-bs-theme="dark"] .form-control::placeholder { color: #666; }
-[data-bs-theme="dark"] .input-group-text {
-    background-color: #2a2a2a;
-    border-color: #3a3a3a;
-    color: #aaa;
-}
+[data-bs-theme="dark"] .form-label { color: var(--text-muted); }
+[data-bs-theme="dark"] .dropdown-menu { background-color: #1F2937; border-color: #374151; }
+[data-bs-theme="dark"] .dropdown-item { color: #F9FAFB; }
+[data-bs-theme="dark"] .dropdown-item:hover { background-color: rgba(249, 115, 22, 0.1); }
+[data-bs-theme="dark"] .dropdown-divider { border-color: #374151; }
 
-[data-bs-theme="dark"] .card {
-    background-color: #1e1e1e;
-    border-color: #2e2e2e;
-}
+[data-bs-theme="dark"] .modal-content { background-color: #111827; border-color: #374151; }
+[data-bs-theme="dark"] .modal-header, [data-bs-theme="dark"] .modal-footer { border-color: #1F2937; }
 
-[data-bs-theme="dark"] .navbar {
-    background-color: #161616 !important;
-    border-bottom: 1px solid #2e2e2e;
-}
-[data-bs-theme="dark"] .nav-link { color: #aaa !important; }
-[data-bs-theme="dark"] .nav-link:hover,
-[data-bs-theme="dark"] .nav-link.active { color: var(--chef-orange) !important; }
-[data-bs-theme="dark"] .navbar-brand { color: #e8e8e8 !important; }
-[data-bs-theme="dark"] .navbar-toggler { border-color: #3a3a3a; }
-[data-bs-theme="dark"] .navbar-toggler-icon {
-    filter: invert(1);
-}
+[data-bs-theme="dark"] .toast { background: rgba(17, 24, 39, 0.95); border-color: #374151; color: #F9FAFB; }
 
-[data-bs-theme="dark"] .dropdown-menu {
-    background-color: #1e1e1e;
-    border-color: #2e2e2e;
-}
-[data-bs-theme="dark"] .dropdown-item { color: #e8e8e8; }
-[data-bs-theme="dark"] .dropdown-item:hover {
-    background-color: rgba(255,107,53,.15);
-    color: var(--chef-orange);
-}
-[data-bs-theme="dark"] .dropdown-divider { border-color: #2e2e2e; }
+[data-bs-theme="dark"] .page-link { background: transparent; color: #F9FAFB; }
+[data-bs-theme="dark"] .page-link:hover:not(.active) { background-color: #1F2937; color: var(--chef-orange); }
+[data-bs-theme="dark"] .page-item.disabled .page-link { color: #6B7280; }
 
-[data-bs-theme="dark"] .footer {
-    background-color: #161616 !important;
-    border-color: #2e2e2e !important;
-}
-[data-bs-theme="dark"] .footer a.text-dark { color: #e8e8e8 !important; }
+[data-bs-theme="dark"] .empty-state-illustration { background: rgba(249, 115, 22, 0.1); }
+[data-bs-theme="dark"] .alert-danger { background: rgba(153, 27, 27, 0.2); color: #FCA5A5; }
 
-[data-bs-theme="dark"] .page-link {
-    background-color: #1e1e1e;
-    border-color: #3a3a3a;
-    color: var(--chef-orange);
-}
-[data-bs-theme="dark"] .page-link:hover {
-    background-color: rgba(255,107,53,.15);
-}
-[data-bs-theme="dark"] .page-item.disabled .page-link {
-    background-color: #1a1a1a;
-    border-color: #2e2e2e;
-    color: #555;
-}
-
-[data-bs-theme="dark"] .toast {
-    background-color: #1e1e1e;
-    color: #e8e8e8;
-}
-
-[data-bs-theme="dark"] .btn-outline-secondary {
-    border-color: #3a3a3a;
-    color: #aaa;
-}
-[data-bs-theme="dark"] .btn-outline-secondary:hover {
-    background-color: #2a2a2a;
-    border-color: #555;
-    color: #e8e8e8;
-}
-
-[data-bs-theme="dark"] .recipe-card-img-wrap { background: #2a2a2a; }
-
-[data-bs-theme="dark"] .fav-btn {
-    background: rgba(30,30,30,.9);
-}
-[data-bs-theme="dark"] .fav-btn:hover { background: #2a2a2a; }
-[data-bs-theme="dark"] .fav-btn i { color: #888; }
-
-[data-bs-theme="dark"] .recipe-card-title { color: #e8e8e8; }
-[data-bs-theme="dark"] .recipe-card:hover .recipe-card-title { color: var(--chef-orange); }
-
-[data-bs-theme="dark"] .text-muted { color: #888 !important; }
-[data-bs-theme="dark"] .text-dark  { color: #e8e8e8 !important; }
-
-[data-bs-theme="dark"] .ingredient-item {
-    border-bottom-color: rgba(255,255,255,.06);
-}
-[data-bs-theme="dark"] .ingredient-item.checked { color: #555; }
-
-[data-bs-theme="dark"] .grocery-item:hover { background: rgba(255,255,255,.04); }
-
-[data-bs-theme="dark"] .section-subtitle { color: #777; }
-
-[data-bs-theme="dark"] .btn-ghost-sm:hover { background: rgba(255,255,255,.08); }
-[data-bs-theme="dark"] .btn-ghost-sm { color: #aaa; }
-
-[data-bs-theme="dark"] .modal-content {
-    background-color: #1e1e1e;
-    border-color: #2e2e2e;
-    color: #e8e8e8;
-}
-[data-bs-theme="dark"] .modal-header,
-[data-bs-theme="dark"] .modal-footer {
-    border-color: #2e2e2e;
-}
-[data-bs-theme="dark"] .btn-close { filter: invert(1); }
-
-[data-bs-theme="dark"] .list-group-item {
-    background-color: #1e1e1e;
-    border-color: #2e2e2e;
-    color: #e8e8e8;
-}
-[data-bs-theme="dark"] .list-group-item:hover {
-    background-color: #2a2a2a;
-}
-[data-bs-theme="dark"] .list-group-item-action:hover {
-    background-color: rgba(255,107,53,.1);
-    color: var(--chef-orange);
-}
-
-[data-bs-theme="dark"] hr { border-color: #2e2e2e; }
-
-[data-bs-theme="dark"] .badge-chef {
-    background: rgba(255,107,53,.2);
-    color: var(--chef-orange);
-}
-
-[data-bs-theme="dark"] .alert-danger {
-    background-color: rgba(239,68,68,.15);
-    border-color: rgba(239,68,68,.3);
-    color: #fca5a5;
-}
-
-[data-bs-theme="dark"] .card-header {
-    background-color: #252525 !important;
-    border-color: #2e2e2e;
-    color: #e8e8e8;
-}
-
-[data-bs-theme="dark"] .auth-wrapper {
-    background: linear-gradient(135deg, #1a1a1a 0%, #121212 60%);
-}
-
-[data-bs-theme="dark"] .planner-cell {
-    background: #1e1e1e;
-    border-color: #333;
-}
-[data-bs-theme="dark"] .planner-cell:hover {
-    border-color: var(--chef-orange);
-    background: rgba(255,107,53,.08);
-}
-[data-bs-theme="dark"] .planner-item {
-    background: rgba(255,107,53,.12);
-}
-[data-bs-theme="dark"] .planner-day-header,
-[data-bs-theme="dark"] .planner-meal-label { color: #777; }
-
-[data-bs-theme="dark"] .add-to-plan-btn { color: #555; }
-[data-bs-theme="dark"] .add-to-plan-btn:hover { color: var(--chef-orange); }
-
-[data-bs-theme="dark"] .bg-light { background-color: #2a2a2a !important; }
-[data-bs-theme="dark"] .border-bottom { border-color: #2e2e2e !important; }
-[data-bs-theme="dark"] .border-top    { border-color: #2e2e2e !important; }
-
-[data-bs-theme="dark"] ::-webkit-scrollbar-thumb { background: #3a3a3a; }
-[data-bs-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #555; }
-
-/* ── Auth page dark mode ─────────────────────────────────────── */
-[data-bs-theme="dark"] .auth-wrapper .card {
-    background-color: #1e1e1e;
-    border-color: #2e2e2e;
-}
-
-/* ── Strength bar dark mode ──────────────────────────────────── */
-[data-bs-theme="dark"] #strengthBar { background-color: #3a3a3a; }
-
-/* ── Section CTA dark mode ───────────────────────────────────── */
-[data-bs-theme="dark"] .bg-chef-light {
-    background-color: rgba(255,107,53,.08) !important;
-}
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb { background: #4B5563; }
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #6B7280; }

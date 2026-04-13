@@ -83,11 +83,9 @@ const GroceryListPage = (() => {
 
         let html = '';
         Object.entries(groups).forEach(([recipe, groupItems]) => {
-            html += `<div class="card mb-3">
-                <div class="card-header bg-transparent py-2 px-3">
-                    <small class="text-muted fw-semibold">${escHtml(recipe)}</small>
-                </div>
-                <div class="card-body p-2">`;
+            html += `<div class="mb-4">
+                <h3 class="grocery-category">${escHtml(recipe)}</h3>
+                <div class="d-flex flex-column gap-2">`;
             groupItems.forEach(item => {
                 const cls  = item.checked ? 'checked' : '';
                 const icon = item.checked ? 'bi-check-circle-fill' : 'bi-circle';
@@ -95,7 +93,7 @@ const GroceryListPage = (() => {
                     <div class="grocery-item ${cls}" data-idx="${item._idx}" onclick="GroceryListPage.toggle(${item._idx})">
                         <span class="grocery-check"><i class="bi ${icon}"></i></span>
                         <span class="grocery-name">${escHtml(item.name)}</span>
-                        <span class="grocery-amount">${item.amount} ${escHtml(item.unit)}</span>
+                        <span class="grocery-amount shadow-sm">${item.amount} ${escHtml(item.unit)}</span>
                     </div>`;
             });
             html += `</div></div>`;
@@ -105,19 +103,39 @@ const GroceryListPage = (() => {
     }
 
     function toggle(idx) {
+        const previouslyChecked = items.filter(i => i.checked).length;
         items[idx].checked = !items[idx].checked;
+        const nowChecked = items.filter(i => i.checked).length;
+
+        // Confetti explosion if the list was just fully completed
+        if (nowChecked === items.length && items.length > 0 && previouslyChecked !== items.length) {
+            triggerConfetti();
+        }
+
         renderList();
     }
 
+    function triggerConfetti() {
+        if (typeof confetti !== 'undefined') {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#F97316', '#10B981', '#3B82F6']
+            });
+        }
+    }
+
     function showSkeleton() {
-        document.getElementById('groceryContent').innerHTML = Array.from({ length: 5 }, () => `
-            <div class="card mb-3">
-                <div class="card-body p-3">
+        document.getElementById('groceryContent').innerHTML = Array.from({ length: 3 }, () => `
+            <div class="mb-4">
+                <div class="skeleton mb-3" style="height:28px; width:40%;"></div>
+                <div class="d-flex flex-column gap-2">
                     ${Array.from({ length: 3 }, () => `
-                        <div class="d-flex gap-3 mb-2">
-                            <div class="skeleton rounded-circle" style="width:20px;height:20px;flex-shrink:0"></div>
+                        <div class="grocery-item border" style="background:var(--bs-card-bg, #fff)">
+                            <div class="skeleton rounded-circle" style="width:24px;height:24px;flex-shrink:0"></div>
                             <div class="skeleton flex-grow-1" style="height:16px"></div>
-                            <div class="skeleton" style="width:60px;height:16px"></div>
+                            <div class="skeleton shadow-sm" style="width:60px;height:24px;border-radius:12px"></div>
                         </div>`).join('')}
                 </div>
             </div>`).join('');
@@ -136,14 +154,17 @@ const GroceryListPage = (() => {
         loadList();
 
         document.getElementById('prevWeek')?.addEventListener('click', () => {
+            currentWeek = new Date(currentWeek);
             currentWeek.setDate(currentWeek.getDate() - 7);
             loadList();
         });
         document.getElementById('nextWeek')?.addEventListener('click', () => {
+            currentWeek = new Date(currentWeek);
             currentWeek.setDate(currentWeek.getDate() + 7);
             loadList();
         });
         document.getElementById('refreshBtn')?.addEventListener('click', loadList);
+        document.getElementById('refreshFab')?.addEventListener('click', loadList);
     }
 
     return { init, toggle };

@@ -13,6 +13,8 @@ class SpoonacularService {
     private string $apiKey;
     private bool   $useMock    = false;
     private bool   $triedKey2  = false;
+    private bool   $triedKey3  = false;
+    private bool   $triedKey4  = false;
 
     public function __construct() {
         $this->baseUrl = SPOONACULAR_BASE_URL;
@@ -169,19 +171,24 @@ class SpoonacularService {
             foreach ($http_response_header ?? [] as $h) {
                 if (preg_match('/HTTP\/\S+\s+(\d+)/', $h, $m)) $httpCode = (int)$m[1];
             }
-            // Quota exceeded — try second key first, then fall back to mock
+            // Quota exceeded — try second key, then third, then fourth, then fall back to mock
             if ($httpCode === 402 || $httpCode === 429) {
-                if (!$this->triedKey2 && defined('SPOONACULAR_API_KEY2')) {
-                    $this->triedKey2 = true;
-                    $this->apiKey    = SPOONACULAR_API_KEY2;
-                    // Retry the same request with the new key
-                    $params['apiKey'] = $this->apiKey;
-                    $url = $this->baseUrl . $endpoint . '?' . http_build_query($params);
-                    $response2 = @file_get_contents($url, false, $ctx);
-                    if ($response2 !== false) {
-                        $data2 = json_decode($response2, true);
-                        if (json_last_error() === JSON_ERROR_NONE && !isset($data2['status'])) {
-                            return $data2;
+                foreach ([
+                    ['triedKey2', 'SPOONACULAR_API_KEY2'],
+                    ['triedKey3', 'SPOONACULAR_API_KEY3'],
+                    ['triedKey4', 'SPOONACULAR_API_KEY4'],
+                ] as [$flag, $constant]) {
+                    if (!$this->$flag && defined($constant)) {
+                        $this->$flag  = true;
+                        $this->apiKey = constant($constant);
+                        $params['apiKey'] = $this->apiKey;
+                        $retryUrl  = $this->baseUrl . $endpoint . '?' . http_build_query($params);
+                        $retryResp = @file_get_contents($retryUrl, false, $ctx);
+                        if ($retryResp !== false) {
+                            $retryData = json_decode($retryResp, true);
+                            if (json_last_error() === JSON_ERROR_NONE && !isset($retryData['status'])) {
+                                return $retryData;
+                            }
                         }
                     }
                 }
@@ -198,16 +205,22 @@ class SpoonacularService {
 
         // Spoonacular returns 402 as a JSON body too sometimes
         if (isset($data['status']) && $data['status'] === 'failure') {
-            if (!$this->triedKey2 && defined('SPOONACULAR_API_KEY2')) {
-                $this->triedKey2  = true;
-                $this->apiKey     = SPOONACULAR_API_KEY2;
-                $params['apiKey'] = $this->apiKey;
-                $url2      = $this->baseUrl . $endpoint . '?' . http_build_query($params);
-                $response2 = @file_get_contents($url2, false, $ctx);
-                if ($response2 !== false) {
-                    $data2 = json_decode($response2, true);
-                    if (json_last_error() === JSON_ERROR_NONE && !isset($data2['status'])) {
-                        return $data2;
+            foreach ([
+                ['triedKey2', 'SPOONACULAR_API_KEY2'],
+                ['triedKey3', 'SPOONACULAR_API_KEY3'],
+                ['triedKey4', 'SPOONACULAR_API_KEY4'],
+            ] as [$flag, $constant]) {
+                if (!$this->$flag && defined($constant)) {
+                    $this->$flag  = true;
+                    $this->apiKey = constant($constant);
+                    $params['apiKey'] = $this->apiKey;
+                    $retryUrl  = $this->baseUrl . $endpoint . '?' . http_build_query($params);
+                    $retryResp = @file_get_contents($retryUrl, false, $ctx);
+                    if ($retryResp !== false) {
+                        $retryData = json_decode($retryResp, true);
+                        if (json_last_error() === JSON_ERROR_NONE && !isset($retryData['status'])) {
+                            return $retryData;
+                        }
                     }
                 }
             }

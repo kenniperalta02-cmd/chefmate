@@ -34,6 +34,25 @@ const MealPlanner = (() => {
     // ── Load plans ────────────────────────────────────────────────────────────
     async function loadPlans() {
         const wrap = document.getElementById('plannerWrap');
+        if (wrap) {
+            let skelHtml = `<div class="overflow-auto pb-4" style="opacity: 0.5"><div class="planner-grid">`;
+            for (let day = 0; day < 7; day++) {
+                skelHtml += `<div class="planner-column">
+                    <div class="planner-day-header">
+                        <div class="skeleton" style="height:14px; width:40%; margin:0 auto 4px;"></div>
+                        <div class="skeleton" style="height:10px; width:30%; margin:0 auto;"></div>
+                    </div>`;
+                for(let m=0; m<3; m++) {
+                    skelHtml += `<div class="planner-meal-label skeleton" style="height:12px; width:50%; margin-top:12px; margin-bottom:8px"></div>
+                        <div class="planner-cell" style="border-color:transparent; min-height:0">
+                            <div class="skeleton" style="height:60px; border-radius:6px; margin-bottom:8px"></div>
+                        </div>`;
+                }
+                skelHtml += `</div>`;
+            }
+            skelHtml += `</div></div>`;
+            wrap.innerHTML = skelHtml;
+        }
 
         const res = await apiFetch(API);
 
@@ -89,51 +108,59 @@ const MealPlanner = (() => {
                 </div>`;
             document.getElementById('createPlanBtn')?.addEventListener('click', createPlan);
             document.getElementById('generateGroceryBtn')?.classList.add('d-none');
+            document.getElementById('generateGroceryFabContainer')?.classList.add('d-none');
             return;
         }
 
         document.getElementById('generateGroceryBtn')?.classList.remove('d-none');
+        document.getElementById('generateGroceryFabContainer')?.classList.remove('d-none');
 
-        // Build grid
-        let html = `<div class="overflow-auto"><div class="planner-grid">`;
+        // Build Kanban grid
+        let html = `<div class="overflow-auto pb-4"><div class="planner-grid">`;
 
-        // Header row: empty corner + day headers
-        html += `<div></div>`;
         const weekDays = Array.from({ length: 7 }, (_, i) => {
             const d = new Date(currentWeekStart);
             d.setDate(d.getDate() + i);
             return d;
         });
-        weekDays.forEach((d, i) => {
-            html += `<div class="planner-day-header">
-                <div>${DAYS[i]}</div>
-                <div class="fw-normal text-muted" style="font-size:.7rem">${d.getDate()}/${d.getMonth()+1}</div>
-            </div>`;
-        });
 
-        // Meal rows
-        MEALS.forEach(meal => {
-            html += `<div class="planner-meal-label">${meal.charAt(0) + meal.slice(1).toLowerCase()}</div>`;
-            for (let day = 0; day < 7; day++) {
+        // Generate columns for each day
+        for (let day = 0; day < 7; day++) {
+            const d = weekDays[day];
+            html += `<div class="planner-column">`;
+            
+            // Day Header
+            html += `<div class="planner-day-header">
+                <div>${DAYS[day]}</div>
+                <div class="fw-normal text-muted" style="font-size:0.75rem">${d.getDate()}/${d.getMonth()+1}</div>
+            </div>`;
+
+            // Meals within the day
+            MEALS.forEach(meal => {
+                html += `<div class="planner-meal-label">${meal.charAt(0) + meal.slice(1).toLowerCase()}</div>`;
+                
                 const items = (currentPlan.items || []).filter(
                     i => i.day_of_week == day && i.meal_type === meal
                 );
+                
                 html += `<div class="planner-cell" data-day="${day}" data-meal="${meal}">`;
                 items.forEach(item => {
-                    html += `<div class="planner-item">
-                        ${escHtml(item.title)}
+                    html += `<div class="planner-item" data-item-id="${item.id}">
+                        <div class="pe-3">${escHtml(item.title)}</div>
                         <button class="remove-item" data-item-id="${item.id}" title="Remove">
                             <i class="bi bi-x"></i>
                         </button>
                     </div>`;
                 });
-                html += `<button class="add-to-plan-btn" data-day="${day}" data-meal="${meal}">
+                html += `<button class="add-to-plan-btn mt-1" data-day="${day}" data-meal="${meal}">
                     <i class="bi bi-plus"></i> Add
                 </button>`;
                 html += `</div>`;
-            }
-        });
-
+            });
+            
+            html += `</div>`; // End planner-column
+        }
+        
         html += `</div></div>`;
         wrap.innerHTML = html;
 
@@ -151,6 +178,55 @@ const MealPlanner = (() => {
                 openAddModal(parseInt(btn.dataset.day), btn.dataset.meal);
             });
         });
+
+        // Initialize Sortable drag and drop!
+        if (typeof Sortable !== 'undefined') {
+            wrap.querySelectorAll('.planner-cell').forEach(cell => {
+                new Sortable(cell, {
+                    group: 'shared',           // set both lists to same group
+                    animation: 150,            // ms, animation speed moving items
+                    delay: 150,                // ms, tap and hold on mobile preventing interference with scrolling
+                    delayOnTouchOnly: true,
+                    ghostClass: 'sortable-ghost',
+                    onEnd: async function (evt) {
+                        const itemEl = evt.item;  // dragged HTMLElement
+                        const toList = evt.to;    // target list
+                        
+                        const itemId = parseInt(itemEl.dataset.itemId);
+                        const newDay = parseInt(toList.dataset.day);
+                        const newMeal = toList.dataset.meal;
+
+                        // Only persist if element was actually moved
+                        if (evt.from !== evt.to) {
+                            try {
+                                const res = await apiFetch(API, {
+                                    method: 'PATCH',
+                                    body: JSON.stringify({
+                                        item_id: itemId,
+                                        day_of_week: newDay,
+                                        meal_type: newMeal
+                                    })
+                                });
+                                
+                                if (res?.ok) {
+                                    // Update our local state
+                                    const targetItem = currentPlan.items.find(i => i.id === itemId);
+                                    if(targetItem) {
+                                        targetItem.day_of_week = newDay;
+                                        targetItem.meal_type = newMeal;
+                                    }
+                                } else {
+                                    showToast('Failed to move item remotely.', 'error');
+                                    renderPlanner(); // revert
+                                }
+                            } catch(e) {
+                                renderPlanner(); // revert
+                            }
+                        }
+                    }
+                });
+            });
+        }
     }
 
     // ── Create plan ───────────────────────────────────────────────────────────
@@ -264,16 +340,19 @@ const MealPlanner = (() => {
         loadPlans();
 
         document.getElementById('prevWeek')?.addEventListener('click', () => {
+            currentWeekStart = new Date(currentWeekStart);
             currentWeekStart.setDate(currentWeekStart.getDate() - 7);
             findCurrentPlan();
             renderPlanner();
         });
         document.getElementById('nextWeek')?.addEventListener('click', () => {
+            currentWeekStart = new Date(currentWeekStart);
             currentWeekStart.setDate(currentWeekStart.getDate() + 7);
             findCurrentPlan();
             renderPlanner();
         });
         document.getElementById('generateGroceryBtn')?.addEventListener('click', generateGrocery);
+        document.getElementById('generateGroceryFab')?.addEventListener('click', generateGrocery);
 
         // Modal search
         let searchTimer;

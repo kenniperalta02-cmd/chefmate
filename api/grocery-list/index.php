@@ -19,8 +19,8 @@ $method  = $_SERVER['REQUEST_METHOD'];
 // ── GET – fetch grocery list by week ─────────────────────────────────────────
 if ($method === 'GET') {
     $week = sanitize($_GET['week'] ?? '');
-    if (!$week) {
-        jsonError('week parameter (YYYY-MM-DD) is required', 422);
+    if (!$week || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $week)) {
+        jsonError('week parameter must be YYYY-MM-DD', 422);
     }
 
     $stmt = $pdo->prepare(

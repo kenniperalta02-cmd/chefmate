@@ -8,6 +8,8 @@ const RecipesPage = (() => {
 
     let currentFilters = { offset: 0, number: 12 };
     let totalResults   = 0;
+    let isLoading      = false;
+    let hasMore        = true;
 
     // ── Render recipe grid ────────────────────────────────────────────────────
     function renderRecipes(recipes, append = false) {
@@ -44,20 +46,22 @@ const RecipesPage = (() => {
     }
 
     function buildRecipeCard(r, isFav, index) {
-        const img   = r.image || APP_URL + '/assets/images/no-image.png';
+        const img   = r.image || '';
         const time  = r.readyInMinutes ? `<span class="me-2"><i class="bi bi-clock me-1"></i>${r.readyInMinutes}m</span>` : '';
         const srv   = r.servings       ? `<span><i class="bi bi-people me-1"></i>${r.servings}</span>` : '';
         const diet  = r.diets?.[0]     ? `<span class="diet-badge">${r.diets[0]}</span>` : '';
         const favCls = isFav ? 'active' : '';
         const favIcon = isFav ? 'bi-heart-fill' : 'bi-heart';
         const loggedIn = !!Auth.getToken();
+        const wrapCls = img ? '' : ' img-failed';
 
         return `
         <div class="col-6 col-md-4 col-lg-3 stagger-item" style="animation-delay:${index * 0.05}s">
             <div class="card recipe-card h-100" onclick="window.location='${APP_URL}/recipe-details.php?id=${r.id}'">
-                <div class="recipe-card-img-wrap">
-                    <img src="${img}" alt="${escHtml(r.title)}" class="recipe-card-img"
-                         onerror="this.src='${APP_URL}/assets/images/no-image.png'">
+                <div class="recipe-card-img-wrap${wrapCls}">
+                    ${img ? `<img src="${img}" alt="${escHtml(r.title)}" class="recipe-card-img"
+                         onerror="this.closest('.recipe-card-img-wrap').classList.add('img-failed'); this.remove();">` : ''}
+
                     ${diet}
                     ${loggedIn ? `
                     <button class="fav-btn ${favCls}" data-id="${r.id}"
@@ -127,7 +131,10 @@ const RecipesPage = (() => {
 
     // ── Load recipes ──────────────────────────────────────────────────────────
     async function loadRecipes(append = false) {
-        showSkeleton();
+        if (isLoading) return;
+        isLoading = true;
+        showSkeleton(append);
+        
         const params = new URLSearchParams(
             Object.fromEntries(Object.entries(currentFilters).filter(([,v]) => v !== null && v !== ''))
         );
@@ -141,12 +148,13 @@ const RecipesPage = (() => {
         } catch (err) {
             hideSkeleton();
             showToast('Failed to load recipes', 'error');
+            isLoading = false;
             return;
         }
 
         hideSkeleton();
 
-        if (!res?.ok) { showToast('Failed to load recipes', 'error'); return; }
+        if (!res?.ok) { showToast('Failed to load recipes', 'error'); isLoading = false; return; }
 
         const results = res.data.results || [];
         // For random recipes the API returns count(results) as totalResults which
@@ -158,17 +166,18 @@ const RecipesPage = (() => {
             : (results.length === currentFilters.number ? currentFilters.offset + results.length + 1 : currentFilters.offset + results.length);
 
         renderRecipes(results, append);
-        updatePagination();
+        updateSentinel();
         updateActiveFilters();
+        isLoading = false;
     }
 
     // ── Skeleton ──────────────────────────────────────────────────────────────
-    function showSkeleton() {
+    function showSkeleton(append = false) {
         const grid = document.getElementById('recipeGrid');
         if (!grid) return;
-        grid.innerHTML = Array.from({ length: 12 }, () => `
-            <div class="col-6 col-md-4 col-lg-3">
-                <div class="card">
+        const skeletons = Array.from({ length: 12 }, () => `
+            <div class="col-6 col-md-4 col-lg-3 skeleton-card">
+                <div class="card h-100">
                     <div class="skeleton" style="height:200px"></div>
                     <div class="card-body p-3">
                         <div class="skeleton mb-2" style="height:14px;width:90%"></div>
@@ -176,55 +185,42 @@ const RecipesPage = (() => {
                     </div>
                 </div>
             </div>`).join('');
-    }
-    function hideSkeleton() {
-        // Skeleton is replaced by renderRecipes; on error we clear it manually
-        const grid = document.getElementById('recipeGrid');
-        if (grid && grid.querySelector('.skeleton')) grid.innerHTML = '';
+            
+        if (append) grid.insertAdjacentHTML('beforeend', skeletons);
+        else grid.innerHTML = skeletons;
     }
 
-    // ── Pagination ────────────────────────────────────────────────────────────
-    function updatePagination() {
-        const wrap = document.getElementById('paginationWrap');
-        if (!wrap) return;
+    function hideSkeleton() {
+        const grid = document.getElementById('recipeGrid');
+        if (grid) grid.querySelectorAll('.skeleton-card').forEach(el => el.remove());
+    }
+
+    // ── Infinite Scroll Sentinel ──────────────────────────────────────────────
+    function updateSentinel() {
+        const sentinel = document.getElementById('scrollSentinel');
+        if (!sentinel) return;
         const offset = currentFilters.offset || 0;
         const number = currentFilters.number || 12;
-        const hasPrev = offset > 0;
-        const hasNext = (offset + number) < totalResults;
+        
+        hasMore = (offset + number) < totalResults;
+        
+        if (!hasMore && totalResults > 0) {
+            sentinel.innerHTML = `<p class="text-muted small mt-4">You've reached the end!</p>`;
+        } else {
+            sentinel.innerHTML = ``;
+        }
+    }
 
-        wrap.innerHTML = `
-            <nav>
-                <ul class="pagination justify-content-center mb-0">
-                    <li class="page-item ${hasPrev ? '' : 'disabled'}">
-                        <button class="page-link" id="prevPage">
-                            <i class="bi bi-chevron-left"></i> Previous
-                        </button>
-                    </li>
-                    <li class="page-item disabled">
-                        <span class="page-link text-muted small">
-                            ${offset + 1}–${Math.min(offset + number, totalResults)} of ${totalResults}
-                        </span>
-                    </li>
-                    <li class="page-item ${hasNext ? '' : 'disabled'}">
-                        <button class="page-link" id="nextPage">
-                            Next <i class="bi bi-chevron-right"></i>
-                        </button>
-                    </li>
-                </ul>
-            </nav>`;
-
-        document.getElementById('prevPage')?.addEventListener('click', () => {
-            if (!hasPrev) return;
-            currentFilters.offset = Math.max(0, offset - number);
-            loadRecipes();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-        document.getElementById('nextPage')?.addEventListener('click', () => {
-            if (!hasNext) return;
-            currentFilters.offset = offset + number;
-            loadRecipes();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+    function setupObserver() {
+        const sentinel = document.getElementById('scrollSentinel');
+        if (!sentinel) return;
+        const obs = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting && hasMore && !isLoading && totalResults > 0) {
+                currentFilters.offset += currentFilters.number;
+                loadRecipes(true);
+            }
+        }, { rootMargin: '400px' });
+        obs.observe(sentinel);
     }
 
     // ── Active filter chips ───────────────────────────────────────────────────
@@ -281,7 +277,10 @@ const RecipesPage = (() => {
               }).catch(() => {})
             : Promise.resolve();
 
-        favPromise.then(() => loadRecipes());
+        favPromise.then(() => {
+            loadRecipes();
+            setupObserver();
+        });
 
         // Search form
         document.getElementById('searchForm')?.addEventListener('submit', e => {

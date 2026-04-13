@@ -22,40 +22,37 @@ include __DIR__ . '/includes/head.php';
             </a>
         </div>
 
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h4 class="fw-bold text-center mb-1">Welcome back</h4>
-                <p class="text-muted text-center small mb-4">Sign in to your ChefMate account</p>
+        <div style="background-color: var(--bs-card-bg, #fff); border-radius: var(--radius-xl); padding: var(--space-5); box-shadow: var(--shadow-depth); border: 1px solid var(--border-color);">
+            <h4 class="fw-bold text-center mb-1">Welcome back</h4>
+            <p class="text-muted text-center small mb-4">Sign in to your ChefMate account</p>
 
-                <div id="loginError" class="alert alert-danger d-none py-2 small"></div>
+            <div id="loginError" class="alert alert-danger d-none py-2 small"></div>
 
-                <form id="loginForm" novalidate>
-                    <?= csrfField() ?>
-                    <div class="mb-3">
-                        <label class="form-label fw-medium" for="loginEmail">Email</label>
-                        <input type="email" id="loginEmail" class="form-control"
-                               placeholder="you@example.com" required autocomplete="email">
-                    </div>
-                    <div class="mb-4">
-                        <label class="form-label fw-medium" for="loginPassword">Password</label>
-                        <div class="input-group">
-                            <input type="password" id="loginPassword" class="form-control"
-                                   placeholder="••••••••" required autocomplete="current-password">
-                            <button type="button" class="btn btn-outline-secondary"
-                                    data-toggle-password="loginPassword">
-                                <i class="bi bi-eye"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <button type="submit" id="loginBtn" class="btn btn-chef w-100 py-2"
-                            data-label="Sign In">Sign In</button>
-                </form>
+            <form id="loginForm" novalidate>
+                <?= csrfField() ?>
+                <div class="form-floating mb-3">
+                    <input type="email" id="loginEmail" class="form-control"
+                           placeholder="you@example.com" required autocomplete="email">
+                    <label for="loginEmail">Email address</label>
+                </div>
+                <div class="form-floating mb-4">
+                    <input type="password" id="loginPassword" class="form-control"
+                           placeholder="Password" required autocomplete="current-password"
+                           style="border-bottom-right-radius: 0; border-top-right-radius: 0;">
+                    <label for="loginPassword">Password</label>
+                    <button type="button" class="btn btn-outline-secondary position-absolute top-0 end-0 h-100 px-3 border"
+                            data-toggle-password="loginPassword" style="border-radius: 0 var(--radius-sm) var(--radius-sm) 0;">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+                <button type="submit" id="loginBtn" class="btn btn-chef w-100 py-3 mt-2"
+                        data-label="Sign In" style="border-radius: var(--radius-md);">Sign In</button>
+            </form>
 
-                <p class="text-center text-muted small mt-4 mb-0">
-                    Don't have an account?
-                    <a href="<?= APP_URL ?>/register.php" class="text-chef fw-medium text-decoration-none">Create one</a>
-                </p>
-            </div>
+            <p class="text-center text-muted small mt-4 mb-0">
+                Don't have an account?
+                <a href="<?= APP_URL ?>/register.php" class="text-chef fw-semibold text-decoration-none" style="letter-spacing: 0.2px;">Create one</a>
+            </p>
         </div>
     </div>
 </div>

@@ -69,9 +69,11 @@ function showToast(message, type = 'info') {
 })();
 
 function updateThemeIcon(theme) {
+    const cls = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
     const icon = document.getElementById('themeIcon');
-    if (!icon) return;
-    icon.className = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
+    if (icon) icon.className = cls;
+    const iconMobile = document.getElementById('themeIconMobile');
+    if (iconMobile) iconMobile.className = cls;
 }
 
 // ── HTML Escape Utility (available globally across all pages) ─────────────────
@@ -81,13 +83,18 @@ function escHtml(str) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Theme toggle
-    document.getElementById('themeToggle')?.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-bs-theme');
-        const next    = current === 'dark' ? 'light' : 'dark';
+    // Theme toggle (desktop + mobile)
+    function applyThemeToggle(current) {
+        const next = current === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-bs-theme', next);
         localStorage.setItem('chefmate_theme', next);
         updateThemeIcon(next);
+    }
+    document.getElementById('themeToggle')?.addEventListener('click', () => {
+        applyThemeToggle(document.documentElement.getAttribute('data-bs-theme'));
+    });
+    document.getElementById('themeToggleMobile')?.addEventListener('click', () => {
+        applyThemeToggle(document.documentElement.getAttribute('data-bs-theme'));
     });
 
     // Logout

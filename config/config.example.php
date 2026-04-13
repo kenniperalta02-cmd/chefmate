@@ -24,7 +24,9 @@ define('JWT_EXPIRY',  604800); // 7 days in seconds
 // ─── Spoonacular API ──────────────────────────────────────────────────────────
 // Get your free key at https://spoonacular.com/food-api
 define('SPOONACULAR_API_KEY',  'YOUR_PRIMARY_API_KEY_HERE');
-define('SPOONACULAR_API_KEY2', 'YOUR_BACKUP_API_KEY_HERE');  // optional fallback
+define('SPOONACULAR_API_KEY2', 'YOUR_BACKUP_API_KEY_HERE');   // optional fallback
+define('SPOONACULAR_API_KEY3', 'YOUR_THIRD_API_KEY_HERE');    // optional second fallback
+define('SPOONACULAR_API_KEY4', 'YOUR_FOURTH_API_KEY_HERE');   // optional third fallback
 define('SPOONACULAR_BASE_URL', 'https://api.spoonacular.com');
 
 // ─── Session ──────────────────────────────────────────────────────────────────

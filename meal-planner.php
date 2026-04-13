@@ -64,7 +64,13 @@ include __DIR__ . '/includes/navbar.php';
                 <div id="recipeSearchResults" class="list-group" style="max-height:300px;overflow-y:auto"></div>
             </div>
         </div>
+    <!-- Floating Action Button (Mobile Only) -->
+    <div class="fab-container d-none" id="generateGroceryFabContainer">
+        <button class="fab" id="generateGroceryFab" title="Generate Grocery List">
+            <i class="bi bi-cart-check"></i>
+        </button>
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
 <?php include __DIR__ . '/includes/footer.php'; ?>

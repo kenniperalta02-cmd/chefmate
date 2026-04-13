@@ -50,8 +50,17 @@ function renderDetail(r) {
     // Hero image
     const heroImg = document.getElementById('heroImg');
     if (heroImg) {
-        heroImg.src = r.image || APP_URL + '/assets/images/no-image.png';
-        heroImg.alt = r.title;
+        if (r.image) {
+            heroImg.src = r.image;
+            heroImg.alt = r.title;
+            heroImg.onerror = () => {
+                heroImg.style.display = 'none';
+                heroImg.parentElement?.classList.add('img-failed');
+            };
+        } else {
+            heroImg.style.display = 'none';
+            heroImg.parentElement?.classList.add('img-failed');
+        }
     }
 
     // Title & badges
@@ -61,10 +70,10 @@ function renderDetail(r) {
     if (badgesEl) {
         const badges = [
             ...(r.cuisines || []).map(c => `<span class="badge bg-secondary me-1">${c}</span>`),
-            ...(r.dishTypes || []).map(d => `<span class="badge bg-light text-dark border me-1">${d}</span>`),
+            ...(r.dishTypes || []).map(d => `<span class="badge badge-outline me-1">${d}</span>`),
             r.vegetarian ? `<span class="badge badge-chef me-1">Vegetarian</span>` : '',
             r.vegan      ? `<span class="badge badge-chef me-1">Vegan</span>` : '',
-            r.glutenFree ? `<span class="badge bg-light text-dark border me-1">Gluten Free</span>` : '',
+            r.glutenFree ? `<span class="badge badge-outline me-1">Gluten Free</span>` : '',
         ].filter(Boolean);
         badgesEl.innerHTML = badges.join('');
     }
@@ -120,18 +129,18 @@ function renderDetail(r) {
     if (stepsEl) {
         if (steps.length) {
             stepsEl.innerHTML = steps.map(s => `
-                <li class="d-flex gap-3 mb-3">
-                    <span class="step-number">${s.number}</span>
-                    <p class="mb-0 text-muted">${escHtml(s.step)}</p>
+                <li class="step-card d-flex gap-3">
+                    <span class="step-number shadow-sm">${s.number}</span>
+                    <p class="mb-0 text-muted" style="line-height: 1.6;">${escHtml(s.step)}</p>
                 </li>`).join('');
         } else if (r.instructions) {
             // Fallback: plain-text instructions from Spoonacular
             const plainSteps = r.instructions.replace(/<[^>]*>/g, '').split(/\n+/).filter(s => s.trim());
             if (plainSteps.length) {
                 stepsEl.innerHTML = plainSteps.map((s, i) => `
-                    <li class="d-flex gap-3 mb-3">
-                        <span class="step-number">${i + 1}</span>
-                        <p class="mb-0 text-muted">${escHtml(s.trim())}</p>
+                    <li class="step-card d-flex gap-3">
+                        <span class="step-number shadow-sm">${i + 1}</span>
+                        <p class="mb-0 text-muted" style="line-height: 1.6;">${escHtml(s.trim())}</p>
                     </li>`).join('');
             } else {
                 stepsEl.innerHTML = '<li class="text-muted">No instructions available.</li>';
@@ -169,17 +178,15 @@ function toggleIngredient(el) {
 
 async function checkFavState(recipeId) {
     if (!Auth.isLoggedIn()) return;
-    const res = await apiFetch(APP_URL + '/api/favorites/index.php');
-    if (!res?.ok) return;
-    const ids = (res.data.data || []).map(f => parseInt(f.recipe_id));
-    if (ids.includes(recipeId)) {
-        const btn = document.getElementById('favBtn');
-        if (btn) {
-            btn.classList.add('btn-danger');
-            btn.classList.remove('btn-outline-danger');
-            btn.innerHTML = '<i class="bi bi-heart-fill me-2"></i>Saved';
-            btn.dataset.saved = '1';
-        }
+    // Only fetch favorites once and cache in localStorage
+    const cached = JSON.parse(localStorage.getItem('chefmate_fav_ids') || '[]');
+    const btn = document.getElementById('favBtn');
+    if (!btn) return;
+    if (cached.includes(recipeId)) {
+        btn.classList.add('btn-danger');
+        btn.classList.remove('btn-outline-danger');
+        btn.innerHTML = '<i class="bi bi-heart-fill me-2"></i>Saved';
+        btn.dataset.saved = '1';
     }
 }
 
