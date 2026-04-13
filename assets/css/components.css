@@ -1,0 +1,278 @@
+/* ============================================================
+   ChefMate – Component Overrides & Extras
+   ============================================================ */
+
+/* ── Bootstrap Overrides ────────────────────────────────────── */
+.btn { border-radius: .5rem; font-weight: 500; }
+.btn-sm { font-size: .82rem; }
+.form-control, .form-select {
+    border-radius: .5rem;
+    border-color: #ddd;
+    font-size: .9rem;
+    transition: border-color .2s, box-shadow .2s;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--chef-orange);
+    box-shadow: 0 0 0 .2rem rgba(255,107,53,.2);
+}
+.input-group-text { border-radius: .5rem 0 0 .5rem; background: #f8f8f8; }
+
+.badge { font-weight: 500; border-radius: .4rem; }
+.badge-chef { background: var(--chef-orange-light); color: var(--chef-orange); }
+
+.dropdown-menu {
+    border-radius: .75rem;
+    border: 1px solid rgba(0,0,0,.08);
+    box-shadow: 0 8px 24px rgba(0,0,0,.1);
+    padding: .4rem;
+}
+.dropdown-item {
+    border-radius: .4rem;
+    font-size: .875rem;
+    padding: .45rem .75rem;
+}
+.dropdown-item:hover { background: var(--chef-orange-light); color: var(--chef-orange); }
+
+/* ── Toast ──────────────────────────────────────────────────── */
+.toast {
+    border-radius: .75rem;
+    border: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    min-width: 280px;
+}
+.toast-success { border-left: 4px solid #22c55e; }
+.toast-error   { border-left: 4px solid #ef4444; }
+.toast-info    { border-left: 4px solid var(--chef-orange); }
+
+/* ── Pagination ─────────────────────────────────────────────── */
+.page-link {
+    border-radius: .4rem !important;
+    margin: 0 .15rem;
+    color: var(--chef-orange);
+    border-color: #ddd;
+}
+.page-item.active .page-link {
+    background-color: var(--chef-orange);
+    border-color: var(--chef-orange);
+}
+.page-link:hover { color: var(--chef-orange); background: var(--chef-orange-light); }
+
+/* ── Empty State ────────────────────────────────────────────── */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #aaa;
+}
+.empty-state i { font-size: 3rem; margin-bottom: 1rem; display: block; }
+.empty-state h5 { color: #888; font-weight: 600; }
+
+/* ── Section Headings ───────────────────────────────────────── */
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -.3px;
+}
+.section-subtitle { color: #888; font-size: .95rem; }
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #aaa; }
+
+/* ============================================================
+   Dark Mode Overrides
+   ============================================================ */
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select {
+    background-color: #2a2a2a;
+    border-color: #3a3a3a;
+    color: #e8e8e8;
+}
+[data-bs-theme="dark"] .form-control:focus,
+[data-bs-theme="dark"] .form-select:focus {
+    background-color: #2a2a2a;
+    border-color: var(--chef-orange);
+    color: #e8e8e8;
+}
+[data-bs-theme="dark"] .form-control::placeholder { color: #666; }
+[data-bs-theme="dark"] .input-group-text {
+    background-color: #2a2a2a;
+    border-color: #3a3a3a;
+    color: #aaa;
+}
+
+[data-bs-theme="dark"] .card {
+    background-color: #1e1e1e;
+    border-color: #2e2e2e;
+}
+
+[data-bs-theme="dark"] .navbar {
+    background-color: #161616 !important;
+    border-bottom: 1px solid #2e2e2e;
+}
+[data-bs-theme="dark"] .nav-link { color: #aaa !important; }
+[data-bs-theme="dark"] .nav-link:hover,
+[data-bs-theme="dark"] .nav-link.active { color: var(--chef-orange) !important; }
+[data-bs-theme="dark"] .navbar-brand { color: #e8e8e8 !important; }
+[data-bs-theme="dark"] .navbar-toggler { border-color: #3a3a3a; }
+[data-bs-theme="dark"] .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+[data-bs-theme="dark"] .dropdown-menu {
+    background-color: #1e1e1e;
+    border-color: #2e2e2e;
+}
+[data-bs-theme="dark"] .dropdown-item { color: #e8e8e8; }
+[data-bs-theme="dark"] .dropdown-item:hover {
+    background-color: rgba(255,107,53,.15);
+    color: var(--chef-orange);
+}
+[data-bs-theme="dark"] .dropdown-divider { border-color: #2e2e2e; }
+
+[data-bs-theme="dark"] .footer {
+    background-color: #161616 !important;
+    border-color: #2e2e2e !important;
+}
+[data-bs-theme="dark"] .footer a.text-dark { color: #e8e8e8 !important; }
+
+[data-bs-theme="dark"] .page-link {
+    background-color: #1e1e1e;
+    border-color: #3a3a3a;
+    color: var(--chef-orange);
+}
+[data-bs-theme="dark"] .page-link:hover {
+    background-color: rgba(255,107,53,.15);
+}
+[data-bs-theme="dark"] .page-item.disabled .page-link {
+    background-color: #1a1a1a;
+    border-color: #2e2e2e;
+    color: #555;
+}
+
+[data-bs-theme="dark"] .toast {
+    background-color: #1e1e1e;
+    color: #e8e8e8;
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary {
+    border-color: #3a3a3a;
+    color: #aaa;
+}
+[data-bs-theme="dark"] .btn-outline-secondary:hover {
+    background-color: #2a2a2a;
+    border-color: #555;
+    color: #e8e8e8;
+}
+
+[data-bs-theme="dark"] .recipe-card-img-wrap { background: #2a2a2a; }
+
+[data-bs-theme="dark"] .fav-btn {
+    background: rgba(30,30,30,.9);
+}
+[data-bs-theme="dark"] .fav-btn:hover { background: #2a2a2a; }
+[data-bs-theme="dark"] .fav-btn i { color: #888; }
+
+[data-bs-theme="dark"] .recipe-card-title { color: #e8e8e8; }
+[data-bs-theme="dark"] .recipe-card:hover .recipe-card-title { color: var(--chef-orange); }
+
+[data-bs-theme="dark"] .text-muted { color: #888 !important; }
+[data-bs-theme="dark"] .text-dark  { color: #e8e8e8 !important; }
+
+[data-bs-theme="dark"] .ingredient-item {
+    border-bottom-color: rgba(255,255,255,.06);
+}
+[data-bs-theme="dark"] .ingredient-item.checked { color: #555; }
+
+[data-bs-theme="dark"] .grocery-item:hover { background: rgba(255,255,255,.04); }
+
+[data-bs-theme="dark"] .section-subtitle { color: #777; }
+
+[data-bs-theme="dark"] .btn-ghost-sm:hover { background: rgba(255,255,255,.08); }
+[data-bs-theme="dark"] .btn-ghost-sm { color: #aaa; }
+
+[data-bs-theme="dark"] .modal-content {
+    background-color: #1e1e1e;
+    border-color: #2e2e2e;
+    color: #e8e8e8;
+}
+[data-bs-theme="dark"] .modal-header,
+[data-bs-theme="dark"] .modal-footer {
+    border-color: #2e2e2e;
+}
+[data-bs-theme="dark"] .btn-close { filter: invert(1); }
+
+[data-bs-theme="dark"] .list-group-item {
+    background-color: #1e1e1e;
+    border-color: #2e2e2e;
+    color: #e8e8e8;
+}
+[data-bs-theme="dark"] .list-group-item:hover {
+    background-color: #2a2a2a;
+}
+[data-bs-theme="dark"] .list-group-item-action:hover {
+    background-color: rgba(255,107,53,.1);
+    color: var(--chef-orange);
+}
+
+[data-bs-theme="dark"] hr { border-color: #2e2e2e; }
+
+[data-bs-theme="dark"] .badge-chef {
+    background: rgba(255,107,53,.2);
+    color: var(--chef-orange);
+}
+
+[data-bs-theme="dark"] .alert-danger {
+    background-color: rgba(239,68,68,.15);
+    border-color: rgba(239,68,68,.3);
+    color: #fca5a5;
+}
+
+[data-bs-theme="dark"] .card-header {
+    background-color: #252525 !important;
+    border-color: #2e2e2e;
+    color: #e8e8e8;
+}
+
+[data-bs-theme="dark"] .auth-wrapper {
+    background: linear-gradient(135deg, #1a1a1a 0%, #121212 60%);
+}
+
+[data-bs-theme="dark"] .planner-cell {
+    background: #1e1e1e;
+    border-color: #333;
+}
+[data-bs-theme="dark"] .planner-cell:hover {
+    border-color: var(--chef-orange);
+    background: rgba(255,107,53,.08);
+}
+[data-bs-theme="dark"] .planner-item {
+    background: rgba(255,107,53,.12);
+}
+[data-bs-theme="dark"] .planner-day-header,
+[data-bs-theme="dark"] .planner-meal-label { color: #777; }
+
+[data-bs-theme="dark"] .add-to-plan-btn { color: #555; }
+[data-bs-theme="dark"] .add-to-plan-btn:hover { color: var(--chef-orange); }
+
+[data-bs-theme="dark"] .bg-light { background-color: #2a2a2a !important; }
+[data-bs-theme="dark"] .border-bottom { border-color: #2e2e2e !important; }
+[data-bs-theme="dark"] .border-top    { border-color: #2e2e2e !important; }
+
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb { background: #3a3a3a; }
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+/* ── Auth page dark mode ─────────────────────────────────────── */
+[data-bs-theme="dark"] .auth-wrapper .card {
+    background-color: #1e1e1e;
+    border-color: #2e2e2e;
+}
+
+/* ── Strength bar dark mode ──────────────────────────────────── */
+[data-bs-theme="dark"] #strengthBar { background-color: #3a3a3a; }
+
+/* ── Section CTA dark mode ───────────────────────────────────── */
+[data-bs-theme="dark"] .bg-chef-light {
+    background-color: rgba(255,107,53,.08) !important;
+}

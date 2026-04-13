@@ -1,0 +1,29 @@
+# Dependencies / package managers
+/vendor/
+node_modules/
+
+# Environment & sensitive config
+.env
+.env.local
+config/config.php
+
+# IDE / editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+/logs/
+
+# PHP cache
+*.cache
+
+# Compiled assets (if using a build tool)
+/dist/
