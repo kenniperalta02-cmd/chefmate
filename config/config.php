@@ -25,6 +25,7 @@ define('SPOONACULAR_API_KEY',  getenv('SPOONACULAR_API_KEY')  ?: '9406e0eced0548
 define('SPOONACULAR_API_KEY2', getenv('SPOONACULAR_API_KEY2') ?: '1dab5fcf58214d349acf0a70dd9f560b');
 define('SPOONACULAR_API_KEY3', getenv('SPOONACULAR_API_KEY3') ?: '9091a1aef3121878af35bce63103d38d44b7eb2f');
 define('SPOONACULAR_API_KEY4', getenv('SPOONACULAR_API_KEY4') ?: 'f7ec3f7b112b441e8cfe1960894a6e8f');
+define('SPOONACULAR_API_KEY5', getenv('SPOONACULAR_API_KEY5') ?: 'fcd970bf97bf45f58e8135abf7907abe');
 define('SPOONACULAR_BASE_URL', 'https://api.spoonacular.com');
 
 // ─── Session ──────────────────────────────────────────────────────────────────

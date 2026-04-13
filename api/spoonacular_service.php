@@ -15,6 +15,7 @@ class SpoonacularService {
     private bool   $triedKey2  = false;
     private bool   $triedKey3  = false;
     private bool   $triedKey4  = false;
+    private bool   $triedKey5  = false;
 
     public function __construct() {
         $this->baseUrl = SPOONACULAR_BASE_URL;
@@ -177,6 +178,7 @@ class SpoonacularService {
                     ['triedKey2', 'SPOONACULAR_API_KEY2'],
                     ['triedKey3', 'SPOONACULAR_API_KEY3'],
                     ['triedKey4', 'SPOONACULAR_API_KEY4'],
+                    ['triedKey5', 'SPOONACULAR_API_KEY5'],
                 ] as [$flag, $constant]) {
                     if (!$this->$flag && defined($constant)) {
                         $this->$flag  = true;
@@ -209,6 +211,7 @@ class SpoonacularService {
                 ['triedKey2', 'SPOONACULAR_API_KEY2'],
                 ['triedKey3', 'SPOONACULAR_API_KEY3'],
                 ['triedKey4', 'SPOONACULAR_API_KEY4'],
+                ['triedKey5', 'SPOONACULAR_API_KEY5'],
             ] as [$flag, $constant]) {
                 if (!$this->$flag && defined($constant)) {
                     $this->$flag  = true;
